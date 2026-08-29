@@ -1,0 +1,102 @@
+:host {
+  --bg: #0f172a;
+  --bg-soft: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --border: #334155;
+  display: block;
+}
+
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background .2s ease, color .2s ease;
+
+  &.light {
+    --bg: #f8fafc;
+    --bg-soft: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --border: #e2e8f0;
+  }
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+
+  .brand { font-weight: 700; letter-spacing: .5px; }
+}
+
+.theme-btn,
+.counter button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  border-radius: 8px;
+  padding: .5rem .9rem;
+  font-size: .95rem;
+  transition: transform .08s ease, border-color .2s ease;
+
+  &:hover { border-color: var(--accent); }
+  &:active { transform: scale(.96); }
+}
+
+.hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem 2rem;
+
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 .5rem; }
+  .accent { color: var(--accent); }
+  .subtitle { color: var(--muted); max-width: 40rem; margin: 0 auto; }
+}
+
+.counter {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+
+  .value {
+    min-width: 3rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .ghost { background: transparent; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+
+  .icon { font-size: 1.75rem; }
+  h3 { margin: .5rem 0 .35rem; }
+  p { margin: 0; color: var(--muted); font-size: .9rem; }
+}
+
+.foot {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 1.5rem 3rem;
+  font-size: .85rem;
+}

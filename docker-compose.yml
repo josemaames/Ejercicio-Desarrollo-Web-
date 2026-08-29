@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: frontend-demo:latest
+    container_name: frontend-demo
+    ports:
+      - "8080:80"
+    restart: unless-stopped
