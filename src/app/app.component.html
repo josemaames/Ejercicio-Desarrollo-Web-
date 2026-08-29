@@ -2,13 +2,15 @@
   <header class="topbar">
     <span class="brand">{{ title }}</span>
     <button class="theme-btn" (click)="toggleTheme()">
-      {{ dark ? '☀️ Claro' : '🌙 Oscuro' }}
+      {{ dark ? "☀️ Claro" : "🌙 Oscuro" }}
     </button>
   </header>
 
   <main class="hero">
     <h1>Angular <span class="accent">+</span> Docker</h1>
-    <p class="subtitle">Proyecto frontend de demostración. Interfaz simple, build reproducible.</p>
+    <p class="subtitle">
+      Proyecto frontend de demostración. Interfaz chill, build reproducible.
+    </p>
 
     <section class="counter">
       <button (click)="dec()" aria-label="restar">−</button>
