@@ -1,49 +1,59 @@
-# Frontend Demo · Angular + Docker
+# Reto Express — Gestor de Tareas Dockerizado
 
-Proyecto frontend de demostración construido con **Angular 16 (TypeScript)** y servido
-con **Nginx** dentro de un contenedor **Docker** (build multi-stage).
+Aplicación **Angular 22** (standalone + signals, zoneless) que corre dentro de un
+contenedor **Docker** con el servidor de desarrollo de Angular. No hace falta
+instalar Node ni Angular CLI en el equipo: el contenedor instala las dependencias
+y levanta el servidor.
 
-## Requisitos
+## Fase 1 — Ejecución con Docker
 
-- Node.js 16+ y npm (para desarrollo local)
-- Docker + Docker Compose (para el despliegue en contenedor)
-
-## Desarrollo local
-
-```bash
-npm install
-npm start
-```
-
-App en `http://localhost:4200` con recarga en caliente.
-
-## Ejecutar con Docker
+Requisito: **Docker Desktop** en ejecución.
 
 ```bash
 docker compose up --build
 ```
 
-App en `http://localhost:8080`.
+El contenedor hace `npm install` y luego `ng serve`. Cuando veas
+`➜  Local:   http://localhost:4200/` abre esa URL en el navegador.
 
-Para detener:
+- La app queda en **http://localhost:4200**
+- El código está montado como volumen → **recarga en caliente** al editar archivos
+- Detener: `Ctrl+C` y luego `docker compose down`
+
+Archivos de infraestructura:
+
+| Archivo | Rol |
+|---|---|
+| [Dockerfile](Dockerfile) | Imagen `node:22-alpine`, instala deps y ejecuta `npm start` |
+| [docker-compose.yml](docker-compose.yml) | Servicio `web`, puerto `4200:4200`, volumen del código + `node_modules` |
+| [.dockerignore](.dockerignore) | Excluye `node_modules`, `dist`, `.angular`, `.git` del contexto |
+
+## Fase 2 — Frontend implementado
+
+Todo vive en [src/app/app.ts](src/app/app.ts) y [src/app/app.html](src/app/app.html):
+
+| Concepto | Dónde |
+|---|---|
+| **Interpolación** `{{ }}` | `title` (signal) mostrado en el `<h1>` y la barra superior |
+| **Pipe** `\| date:'fullDate'` | `hoy()` en el subtítulo, con locale `es` ([app.config.ts](src/app/app.config.ts)) |
+| **Two-Way Data Binding** | `FormsModule` + `[(ngModel)]="nuevaTarea"` en el `<input>`; se ve en "Vista previa" |
+| **Evento** `(click)` | Botón **Guardar** → `agregarTarea()` hace `push` al arreglo de tareas |
+| **Control de flujo** `@if / @else` | Mensaje "No hay tareas todavía" cuando el arreglo está vacío |
+| **Control de flujo** `@for` | Itera `tareas()` y pinta cada `<li>` con checkbox y botón de borrar |
+
+Extras: marcar tarea como hecha, eliminar, "Limpiar todo", contador de
+pendientes, tema claro/oscuro y persistencia en `localStorage`.
+
+## Fase 3 — Entregables
+
+- **Localhost:** app corriendo vía Docker Desktop en `http://localhost:4200`
+- **GitHub:** este repositorio con todo el código + archivos de Docker
+
+## Desarrollo sin Docker (opcional)
+
+Requiere Node 20.19+ / 22.
 
 ```bash
-docker compose down
+npm install
+npm start
 ```
-
-## Estructura
-
-```
-src/app/app.component.*   Componente raíz con la UI de demo (contador + tema + cards)
-Dockerfile               Stage 1: build Angular / Stage 2: Nginx
-nginx.conf               Configuración SPA (fallback a index.html) + gzip + cache
-docker-compose.yml       Servicio web, puerto 8080 -> 80
-```
-
-## Scripts
-
-| Comando         | Descripción                        |
-|-----------------|------------------------------------|
-| `npm start`     | Servidor de desarrollo (4200)      |
-| `npm run build` | Build de producción en `dist/`     |
-| `npm test`      | Tests unitarios (Karma + Jasmine)  |

@@ -1,17 +1,18 @@
-# ---------- Stage 1: build Angular ----------
-FROM node:20-alpine AS build
+# Imagen de Node: el contenedor instala dependencias y levanta el servidor de
+# desarrollo de Angular. No hace falta instalar Node ni Angular CLI en tu equipo.
+FROM node:22-alpine
+
 WORKDIR /app
 
+# Instalar dependencias primero para aprovechar la cache de capas
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 
+# Copiar el resto del código fuente
 COPY . .
-RUN npm run build -- --configuration production
 
-# ---------- Stage 2: serve with Nginx ----------
-FROM nginx:alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist/frontend-demo /usr/share/nginx/html
+# Puerto por defecto del dev-server de Angular
+EXPOSE 4200
 
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+# "npm start" -> ng serve --host 0.0.0.0 --poll 500
+CMD ["npm", "start"]

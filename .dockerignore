@@ -1,7 +1,7 @@
 node_modules
 dist
+.angular
 .git
 .vscode
 *.md
-.angular
 npm-debug.log

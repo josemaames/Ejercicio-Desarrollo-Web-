@@ -1,0 +1,83 @@
+<div class="page" [class.light]="!dark()">
+  <header class="topbar">
+    <!-- Interpolación -->
+    <span class="brand">{{ title() }}</span>
+    <button class="btn" (click)="toggleTema()">
+      @if (dark()) {
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+        </svg>
+        <span>Claro</span>
+      } @else {
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <span>Oscuro</span>
+      }
+    </button>
+  </header>
+
+  <main class="hero">
+    <h1>{{ title() }}</h1>
+    <!-- Pipe: fecha actual con formato fullDate -->
+    <p class="subtitle">{{ hoy() | date: 'fullDate' }}</p>
+
+    <!-- Two-way data binding + evento (click) -->
+    <section class="form">
+      <input
+        type="text"
+        placeholder="¿Qué tienes que hacer?"
+        [(ngModel)]="nuevaTarea"
+        (keyup.enter)="agregarTarea()"
+      />
+      <button class="btn primary" (click)="agregarTarea()">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Guardar
+      </button>
+    </section>
+
+    <p class="preview" [class.dim]="!nuevaTarea">
+      Vista previa: <strong>{{ nuevaTarea || '—' }}</strong>
+    </p>
+  </main>
+
+  <section class="lista">
+    <!-- Control de flujo moderno: @if / @else + @for -->
+    @if (tareas().length === 0) {
+      <div class="vacio">
+        <svg class="ico-big" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        <p>No hay tareas todavía. Agrega la primera arriba.</p>
+      </div>
+    } @else {
+      <div class="barra">
+        <span>{{ pendientes() }} pendiente(s) de {{ tareas().length }}</span>
+        <button class="btn ghost" (click)="limpiar()">Limpiar todo</button>
+      </div>
+      <ul>
+        @for (t of tareas(); track t.id) {
+          <li [class.hecha]="t.hecha">
+            <label>
+              <input type="checkbox" [checked]="t.hecha" (change)="alternar(t.id)" />
+              <span>{{ t.texto }}</span>
+            </label>
+            <button class="icon-btn" (click)="eliminar(t.id)" aria-label="eliminar">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+              </svg>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <footer class="foot">
+    <span>Reto Angular 22 · Gestor de Tareas Dockerizado</span>
+  </footer>
+</div>

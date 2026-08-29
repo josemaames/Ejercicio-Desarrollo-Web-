@@ -1,8 +1,13 @@
 services:
   web:
     build: .
-    image: frontend-demo:latest
-    container_name: frontend-demo
+    image: gestor-tareas:dev
+    container_name: gestor-tareas
     ports:
-      - "8080:80"
+      - "4200:4200"
+    volumes:
+      # Código fuente montado -> recarga en caliente al editar
+      - ./:/app
+      # Mantener node_modules del contenedor (no lo pisa el bind mount)
+      - /app/node_modules
     restart: unless-stopped
