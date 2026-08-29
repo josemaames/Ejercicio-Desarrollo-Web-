@@ -2,7 +2,14 @@
   <header class="topbar">
     <span class="brand">{{ title }}</span>
     <button class="theme-btn" (click)="toggleTheme()">
-      {{ dark ? "☀️ Claro" : "🌙 Oscuro" }}
+      <svg *ngIf="dark" class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+      </svg>
+      <svg *ngIf="!dark" class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+      <span>{{ dark ? "Claro" : "Oscuro" }}</span>
     </button>
   </header>
 
@@ -22,7 +29,34 @@
 
   <section class="grid">
     <article class="card" *ngFor="let f of features">
-      <div class="icon">{{ f.icon }}</div>
+      <div class="icon" [ngSwitch]="f.id">
+
+        <!-- Angular: rayo -->
+        <svg *ngSwitchCase="'angular'" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+        </svg>
+
+        <!-- SCSS: pincel -->
+        <svg *ngSwitchCase="'scss'" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.5 14.5 3 21s3 .5 5-1.5 1.5-5 1.5-5" />
+          <path d="M14.5 9.5 20 4a2.83 2.83 0 0 0-4-4l-5.5 5.5" />
+          <path d="M9 15 15 9" />
+        </svg>
+
+        <!-- Docker: contenedor -->
+        <svg *ngSwitchCase="'docker'" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <path d="M3.3 7 12 12l8.7-5M12 22V12" />
+        </svg>
+
+        <!-- Rocket: cohete -->
+        <svg *ngSwitchCase="'rocket'" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2c3 2 5 6 5 10l-3 3h-4l-3-3c0-4 2-8 5-10z" />
+          <circle cx="12" cy="9" r="1.6" />
+          <path d="M9 18c-1 1.5-1 4-1 4s2.5 0 4-1M15 18c1 1.5 1 4 1 4s-2.5 0-4-1" />
+        </svg>
+
+      </div>
       <h3>{{ f.title }}</h3>
       <p>{{ f.text }}</p>
     </article>

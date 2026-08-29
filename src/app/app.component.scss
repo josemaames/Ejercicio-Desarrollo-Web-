@@ -50,6 +50,22 @@
   &:active { transform: scale(.96); }
 }
 
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+
+  .ico {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
 .hero {
   text-align: center;
   padding: 3.5rem 1.5rem 2rem;
@@ -89,8 +105,25 @@
   border-radius: 12px;
   padding: 1.25rem;
 
-  .icon { font-size: 1.75rem; }
-  h3 { margin: .5rem 0 .35rem; }
+  .icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+  h3 { margin: .75rem 0 .35rem; }
   p { margin: 0; color: var(--muted); font-size: .9rem; }
 }
 

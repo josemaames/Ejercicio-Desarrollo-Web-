@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 interface Feature {
-  icon: string;
+  id: 'angular' | 'scss' | 'docker' | 'rocket';
   title: string;
   text: string;
 }
@@ -22,10 +22,10 @@ export class AppComponent {
   dark = true;
 
   features: Feature[] = [
-    { icon: '⚡', title: 'Angular 16', text: 'App standalone-ready con TypeScript y RxJS.' },
-    { icon: '🎨', title: 'SCSS', text: 'Estilos con variables y layout responsive.' },
-    { icon: '🐳', title: 'Docker', text: 'Build multi-stage servido con Nginx.' },
-    { icon: '🚀', title: 'Listo para demo', text: 'Un comando y corriendo en el navegador.' }
+    { id: 'angular', title: 'Angular 16', text: 'App standalone-ready con TypeScript y RxJS.' },
+    { id: 'scss', title: 'SCSS', text: 'Estilos con variables y layout responsive.' },
+    { id: 'docker', title: 'Docker', text: 'Build multi-stage servido con Nginx.' },
+    { id: 'rocket', title: 'Listo para demo', text: 'Un comando y corriendo en el navegador.' }
   ];
 
   inc(): void { this.count++; }
